@@ -1,0 +1,24 @@
+{
+  "name": "Maxim Pavlov",
+  "title": "Frontend Developer",
+  "about": "7+ лет опыта разработки, фокус на React, TypeScript, UI/UX.",
+  "skills": ["JavaScript", "TypeScript", "React", "Node.js", "GitLab CI", "Cypress"],
+  "experience": [
+    {
+      "company": "Company A",
+      "position": "Senior Frontend Developer",
+      "years": "2020 - 2025",
+      "description": "Разработка внутренних сервисов, интеграция Keycloak, настройка CI/CD."
+    },
+    {
+      "company": "Company B",
+      "position": "Frontend Developer",
+      "years": "2017 - 2020",
+      "description": "Поддержка и разработка SPA, внедрение React и TypeScript."
+    }
+  ],
+  "contact": {
+    "email": "maxim@example.com",
+    "github": "https://github.com/defmaxov"
+  }
+}

@@ -1,0 +1,40 @@
+.main-content {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid;
+  height: 100%;
+
+  > section {
+    position: relative;
+    padding-top: 1px;
+    flex: 1 1 0;
+  }
+}
+
+.footer {
+  border-top: 1px solid;
+}
+
+.dark {
+  .footer {
+    background-color: #0d0d0d;
+  }
+
+  .main-content {
+    background: linear-gradient( #f2f2f280, transparent 1px), linear-gradient( 90deg, #f2f2f280, transparent 1px);
+    background-size: 50px 50px;
+    background-position: top 40px left;
+  }
+}
+
+.light {
+  .footer {
+    background-color: #f2f2f2;
+  }
+
+  .main-content {
+    background: linear-gradient( #0d0d0d80, transparent 1px), linear-gradient( 90deg, #0d0d0d80, transparent 1px);
+    background-size: 50px 50px;
+    background-position: top 40px left;
+  }
+}

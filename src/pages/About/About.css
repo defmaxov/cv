@@ -1,0 +1,20 @@
+.photo {
+  display: inline-block;
+  position: relative;
+  line-height: 0;
+}
+.photo::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  mix-blend-mode: none;
+  opacity: 0.13;
+}
+.photo > img {
+  -webkit-filter:    grayscale(100%) hue-rotate(0deg) invert(0%) opacity(100%) saturate(100%) sepia(0%);
+          filter:    grayscale(100%) hue-rotate(0deg) invert(0%) opacity(100%) saturate(100%) sepia(0%);
+  mix-blend-mode: none;
+}

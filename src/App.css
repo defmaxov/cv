@@ -1,0 +1,76 @@
+#root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0 auto;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.custom-menu {
+  border-bottom-color: inherit;
+
+  li.ant-menu-item {
+    text-transform: uppercase;
+  }
+  li.ant-menu-item:not(:first-child) {
+    margin-left: auto;
+  }
+  li.ant-menu-item:not(:nth-last-child(-n + 2)) {
+    margin-right: auto;
+  }
+}
+
+.custom-menu.ant-menu-horizontal >.ant-menu-item::after {
+  bottom: 8px;
+}
+
+.without-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.without-scrollbar::-webkit-scrollbar { 
+  display: none;
+}
+
+.dotted-top, .dotted-bottom {
+  position: relative;
+}
+
+.dotted-top::after, .dotted-top::before, .dotted-bottom::after, .dotted-bottom::before {
+  position: absolute;
+  content: '';
+  width: 7px;
+  height: 7px;
+}
+
+.dotted-top::after {
+  top: -4px;
+  left: -4px;
+}
+
+.dotted-top::before {
+  top: -4px;
+  right: -4px;
+}
+
+.dotted-bottom::after {
+  left: -4px;
+  bottom: -4px;
+}
+
+.dotted-bottom::before {
+  right: -4px;
+  bottom: -4px;
+}
+
+.light {
+  .dotted-top::after, .dotted-top::before, .dotted-bottom::after, .dotted-bottom::before {
+    background-color: #0d0d0d;
+  }
+}
+
+.dark {
+  .dotted-top::after, .dotted-top::before, .dotted-bottom::after, .dotted-bottom::before {
+    background-color: #f2f2f2;
+  }
+}
