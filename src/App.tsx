@@ -1,23 +1,62 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Layout, ConfigProvider, theme } from "antd";
 import { BrowserRouter } from "react-router";
 const { Content } = Layout;
 
 import Header from "./components/Header";
 import MainContent from "./components/MainContent";
-import useLogoTheme from "./hooks/useLogoTheme";
 import "./App.css";
 
-const App: React.FC = () => {
-  const isDefaultThemeDark =
-    window.matchMedia("(prefers-color-scheme: dark)")?.matches ?? true;
+const LocalStorageKeys = {
+  DARK_MODE: "darkMode",
+} as const;
 
-  const [darkTheme, setIsDarkTheme] = useState(isDefaultThemeDark);
+const isPrefersColorSchemeDark =
+  window.matchMedia("(prefers-color-scheme: dark)")?.matches ?? true;
+const storedDarkMode = localStorage.getItem(LocalStorageKeys.DARK_MODE);
+
+const App: React.FC = () => {
+  console.log({
+    ls: localStorage.getItem(LocalStorageKeys.DARK_MODE),
+    isPrefersColorSchemeDark,
+  });
+
+  const [darkTheme, setIsDarkTheme] = useState(
+    storedDarkMode ? storedDarkMode === "true" : isPrefersColorSchemeDark
+  );
   const toggleTheme = useCallback(() => {
-    setIsDarkTheme((darkMode) => !darkMode);
+    setIsDarkTheme((darkMode) => {
+      localStorage.setItem(LocalStorageKeys.DARK_MODE, `${!darkMode}`);
+
+      return !darkMode;
+    });
   }, []);
 
-  useLogoTheme(darkTheme ? "dark" : "light");
+  useEffect(() => {
+    const onMediaChange: (event: MediaQueryListEvent) => void = (event) => {
+      const link: HTMLLinkElement =
+        document.querySelector("link[rel~='icon']") ??
+        document.createElement("link");
+
+      link.rel = "icon";
+      link.type = "image/svg+xml";
+      link.href = event.matches ? "/logo-dark.svg" : "/logo-light.svg";
+
+      document.head.appendChild(link);
+    };
+
+    onMediaChange({ matches: isPrefersColorSchemeDark } as MediaQueryListEvent);
+
+    window
+      .matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", onMediaChange);
+
+    return () => {
+      window
+        .matchMedia("(prefers-color-scheme: dark)")
+        .removeEventListener("change", onMediaChange);
+    };
+  }, []);
 
   return (
     <BrowserRouter>
