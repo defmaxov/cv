@@ -24,6 +24,7 @@ const Header: React.FC<{ toggleTheme: () => void; darkTheme: boolean }> = ({
         justifyContent: "space-between",
         padding: 0,
         height: 32,
+        fontFamily: "SERIES, 'Share Tech Mono', monospace",
       }}
     >
       <Space style={{ paddingLeft: 12 }}>
@@ -85,19 +86,6 @@ const Header: React.FC<{ toggleTheme: () => void; darkTheme: boolean }> = ({
           />
         </Row>
       </Space>
-      {/* <Space>
-        <Avatar size={64} src="/avatar.png" />
-        <div>
-          <Title level={3} style={{ margin: 0 }}>
-            Maxim Pavlov
-          </Title>
-          <Paragraph style={{ margin: 0 }}>Frontend Developer</Paragraph>
-        </div>
-      </Space>
-      <Space>
-        <Button type="primary">Download CV</Button>
-        <Button>Switch to Game Mode</Button>
-      </Space> */}
     </AntHeader>
   );
 };

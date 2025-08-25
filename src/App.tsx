@@ -76,7 +76,7 @@ const App: React.FC = () => {
             // colorTextLabel: darkTheme ? "#b3b3b3" : "#8c8c8c",
             // colorTextDisabled: darkTheme ? "#4d4d4d" : "#bfbfbf",
 
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "Tektur, 'Share Tech Mono', monospace",
             borderRadius: 0,
           },
           components: {
