@@ -16,9 +16,12 @@ const useSystemInfo = () => {
     const browser = browserMatch
       ? `${browserMatch[1].toUpperCase()} ${browserMatch[2]}`
       : "UNKNOWN";
+    const nav = navigator as Navigator & {
+      userAgentData?: { platform?: string };
+    };
 
     setInfo({
-      os: navigator.userAgentData?.platform || navigator.platform,
+      os: nav.userAgentData?.platform || navigator.platform,
       browser,
       res: `${window.screen.width}x${window.screen.height}`,
       dpr: window.devicePixelRatio,

@@ -1,9 +1,9 @@
 import { Layout, Button, Space, Row } from "antd";
 import { useLocation } from "react-router";
 import Icon, {
-  CloseOutlined,
+  // CloseOutlined,
   MoonOutlined,
-  QuestionCircleOutlined,
+  // QuestionCircleOutlined,
   SunOutlined,
 } from "@ant-design/icons";
 import LogoSVG from "../../assets/logo.svg?react";
