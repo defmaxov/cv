@@ -64,7 +64,7 @@ const MainContent: React.FC<{ darkTheme: boolean }> = ({ darkTheme }) => {
           {pagesList.map((pageName) => (
             <Route
               key={pageName}
-              path={`/${pageName}`}
+              path={pageName}
               element={getComponentByName(pageName)}
             />
           ))}

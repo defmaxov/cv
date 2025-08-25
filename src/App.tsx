@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Layout, ConfigProvider, theme } from "antd";
-import { BrowserRouter } from "react-router";
+import { HashRouter } from "react-router";
 const { Content } = Layout;
 
 import Header from "./components/Header";
@@ -57,7 +57,7 @@ const App: React.FC = () => {
   const bpTokens = useBPToken();
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ConfigProvider
         theme={{
           algorithm: [
@@ -124,7 +124,7 @@ const App: React.FC = () => {
           </Content>
         </Layout>
       </ConfigProvider>
-    </BrowserRouter>
+    </HashRouter>
   );
 };
 
