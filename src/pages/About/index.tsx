@@ -1,5 +1,6 @@
 import { Avatar, Button, Flex, Grid, Typography } from "antd";
 import { avatar } from "../../assets/avatar";
+import useBPToken from "../../hooks/useBPToken";
 
 const { Paragraph } = Typography;
 const { useBreakpoint } = Grid;
@@ -19,8 +20,10 @@ const About: React.FC = () => {
   const screens = useBreakpoint();
   const isMobile = screens.xs;
 
+  const bpTokens = useBPToken();
+
   return (
-    <Flex vertical={isMobile}>
+    <Flex vertical={isMobile} style={{ padding: bpTokens?.padding }}>
       <Flex align="center" justify="center" flex={1}>
         <Avatar
           className="photo"
@@ -31,10 +34,9 @@ const About: React.FC = () => {
       </Flex>
       <Flex
         vertical
-        gap={8}
+        gap={bpTokens?.padding}
         justify="center"
         align="center"
-        style={{ padding: 8 }}
         flex={1}
       >
         <Paragraph style={{ textAlign: "left" }}>

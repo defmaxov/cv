@@ -1,4 +1,5 @@
 import { Flex, Tag } from "antd";
+import useBPToken from "../../hooks/useBPToken";
 
 const skillsByCategory = [
   {
@@ -29,10 +30,16 @@ const skillsByCategory = [
 ];
 
 const Skills: React.FC = () => {
+  const bpTokens = useBPToken();
+
   return (
-    <Flex vertical gap={8}>
+    <Flex
+      vertical
+      gap={bpTokens?.padding}
+      style={{ padding: bpTokens?.padding }}
+    >
       {skillsByCategory.map((category) => (
-        <Flex key={category.name} gap={4} wrap align="center">
+        <Flex key={category.name} wrap align="center">
           <span>{category.name}</span>
           {category.list.map((skill) => (
             <Tag key={skill}>{skill}</Tag>

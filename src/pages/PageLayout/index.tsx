@@ -27,12 +27,10 @@ const PageLayout: React.FC = () => {
         <Flex
           className="without-scrollbar"
           vertical
-          gap={16}
           align="center"
           style={{
             height: "100%",
             width: "100%",
-            padding: 8,
             overflowY: "auto",
           }}
         >
@@ -46,10 +44,8 @@ const PageLayout: React.FC = () => {
 
         <Flex
           className="dotted-bottom"
-          gap={8}
           justify="center"
           style={{
-            padding: 8,
             width: "100%",
             borderBottom: "1px solid",
           }}

@@ -5,6 +5,7 @@ const { Content } = Layout;
 
 import Header from "./components/Header";
 import MainContent from "./components/MainContent";
+import useBPToken from "./hooks/useBPToken";
 import "./App.css";
 
 const LocalStorageKeys = {
@@ -16,11 +17,6 @@ const isPrefersColorSchemeDark =
 const storedDarkMode = localStorage.getItem(LocalStorageKeys.DARK_MODE);
 
 const App: React.FC = () => {
-  console.log({
-    ls: localStorage.getItem(LocalStorageKeys.DARK_MODE),
-    isPrefersColorSchemeDark,
-  });
-
   const [darkTheme, setIsDarkTheme] = useState(
     storedDarkMode ? storedDarkMode === "true" : isPrefersColorSchemeDark
   );
@@ -58,6 +54,8 @@ const App: React.FC = () => {
     };
   }, []);
 
+  const bpTokens = useBPToken();
+
   return (
     <BrowserRouter>
       <ConfigProvider
@@ -71,12 +69,10 @@ const App: React.FC = () => {
             colorBgBase: darkTheme ? "#0d0d0d" : "#ffffff",
 
             colorText: darkTheme ? "#ffffff" : "#0d0d0d",
-            // colorTextSecondary: darkTheme ? "#999999" : "#595959",
-            // colorTextHeading: darkTheme ? "#00ffcc" : "#000000",
-            // colorTextLabel: darkTheme ? "#b3b3b3" : "#8c8c8c",
-            // colorTextDisabled: darkTheme ? "#4d4d4d" : "#bfbfbf",
 
             fontFamily: "Tektur, 'Share Tech Mono', monospace",
+            fontSize: bpTokens?.fontSize,
+            padding: bpTokens?.padding,
             borderRadius: 0,
           },
           components: {
@@ -96,12 +92,12 @@ const App: React.FC = () => {
             Typography: {
               colorTextHeading: darkTheme ? "#ffffff" : "#000000",
               colorText: darkTheme ? "#e6e6e6" : "#1a1a1a",
-              fontSizeHeading1: 44,
+              fontSizeHeading1: bpTokens?.fontSizeHeading1,
             },
             Timeline: {
               colorBgContainer: darkTheme ? "#0d0d0d" : "#ffffff",
               dotBorderWidth: 2,
-              tailColor: darkTheme ? "#333333" : "#cccccc",
+              tailColor: darkTheme ? "#555555" : "#aaaaaa",
               colorText: darkTheme ? "#ffffff" : "#0d0d0d",
             },
             Menu: {
@@ -112,7 +108,6 @@ const App: React.FC = () => {
               colorSplit: darkTheme ? "#ffffff" : "#000000",
             },
             Splitter: {
-              // colorFill: darkTheme ? "#ffffff" : "#000000",
               colorPrimary: darkTheme ? "#ffffff" : "#000000",
             },
           },

@@ -1,4 +1,5 @@
 import { Flex, Grid, Timeline, Typography } from "antd";
+import useBPToken from "../../hooks/useBPToken";
 
 const { Text } = Typography;
 const { useBreakpoint } = Grid;
@@ -58,10 +59,12 @@ const Experience: React.FC = () => {
   const screens = useBreakpoint();
   const isMobile = screens.xs;
 
+  const bpTokens = useBPToken();
+
   return (
     <Timeline
       mode={isMobile ? "left" : "alternate"}
-      style={{ paddingTop: "12px", textAlign: isMobile ? "left" : "inherit" }}
+      style={{ textAlign: isMobile ? "left" : "inherit", padding: bpTokens?.padding }}
       items={experienceList.map((experience, experienceIndex) => ({
         children: (
           <Flex vertical>
