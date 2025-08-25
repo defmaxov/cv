@@ -41,7 +41,7 @@ const Header: React.FC<{ toggleTheme: () => void; darkTheme: boolean }> = ({
           style={{ textTransform: "uppercase" }}
         >{`${window.location.origin}${pathname}`}</span>
       </Space>
-      <Space>
+      <Space style={{ paddingRight: 12 }}>
         <Row gutter={0}>
           <Button
             onClick={() => toggleTheme()}
@@ -56,7 +56,7 @@ const Header: React.FC<{ toggleTheme: () => void; darkTheme: boolean }> = ({
             }}
             icon={darkTheme ? <SunOutlined /> : <MoonOutlined />}
           />
-          <Button
+          {/* <Button
             disabled
             color="default"
             variant="text"
@@ -83,7 +83,7 @@ const Header: React.FC<{ toggleTheme: () => void; darkTheme: boolean }> = ({
               color: "inherit",
             }}
             icon={<CloseOutlined />}
-          />
+          /> */}
         </Row>
       </Space>
     </AntHeader>
