@@ -10,7 +10,7 @@ import "./About.css";
 const handleCVDownload = () => {
   const link = document.createElement("a");
   link.href = "/maxim_pavlov_cv_ru.pdf";
-  link.download = "maxim_pavlov_cv_ru.pdf";
+  link.download = "maxim_pavlov_cv.pdf";
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

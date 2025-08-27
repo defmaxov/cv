@@ -14,6 +14,7 @@ const skillsByCategory = [
       "Redux",
       "Ant Design",
       "MUI",
+      "Vue.js",
       "d3.js",
       "Webpack",
       "Vite",

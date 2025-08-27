@@ -21,7 +21,7 @@ const experienceList = [
     ],
   },
   {
-    position: "Middle Frontend‑разработчик",
+    position: "Frontend‑разработчик",
     company: "Сбер, Москва",
     period: "Февраль 2019 – Ноябрь 2022 (3 года 10 месяцев)",
     description: [
@@ -37,7 +37,7 @@ const experienceList = [
     company: "Brandmill, Чебоксары",
     period: "Ноябрь 2017 – Июнь 2018 (8 месяцев)",
     description: [
-      "Разработка web‑приложений на jQuery и адаптивной вёрстки",
+      "Разработка web‑приложений на Vue.js и адаптивной вёрстки",
       "Реализация сложного поведения интерфейса и исправление багов",
       "Поддержка мобильных приложений на .NET MAUI (ранее Xamarin)",
     ],
